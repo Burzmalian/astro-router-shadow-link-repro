@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page 2">
+  <ol>
+    <li><a href="/">Plain link</a> (client-side navigation)</li>
+    <li>
+      <a href="/"><x-label>Link around a custom element</x-label></a> (full page load)
+    </li>
+    <li>
+      <x-link href="/"><x-label>Custom element slotted into a custom element link</x-label></x-link>
+      (full page load)
+    </li>
+    <li><x-link href="/">Text slotted into a custom element link</x-link> (client-side navigation)</li>
+  </ol>
+</Layout>

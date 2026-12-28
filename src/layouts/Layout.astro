@@ -1,0 +1,43 @@
+---
+import { ClientRouter } from 'astro:transitions';
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <ClientRouter />
+    <script>
+      // Runs once per document. A new time after a click means a full page load.
+      const loadedAt = new Date().toISOString().slice(11, 23);
+      document.addEventListener('astro:page-load', () => {
+        document.querySelector('#loaded-at')!.textContent = loadedAt;
+      });
+
+      class XLabel extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+        }
+      }
+      class XLink extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML =
+            `<a href="${this.getAttribute('href')}"><slot></slot></a>`;
+        }
+      }
+      customElements.define('x-label', XLabel);
+      customElements.define('x-link', XLink);
+    </script>
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <p>Document loaded at <code id="loaded-at"></code></p>
+    <slot />
+  </body>
+</html>
